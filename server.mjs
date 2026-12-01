@@ -55,8 +55,8 @@ wss.on('connection', (socket) => {
 // ---------------------------------------------------------------------------
 // RDS Supabase 读写路由（supabase-js SDK / Data API 通道）
 // ---------------------------------------------------------------------------
-const supabaseUrl = process.env.XF4N_SUPABASE_URL_PUBLIC;
-const supabaseKey = process.env.XF4N_SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.TG47_SUPABASE_URL_INTERNAL;
+const supabaseKey = process.env.TG47_SUPABASE_ANON_KEY;
 const supabase = supabaseUrl && supabaseKey
   ? createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } })
   : null;
