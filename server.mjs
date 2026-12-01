@@ -35,14 +35,6 @@ app.get('/', (req, res) => {
 });
 
 app.use('/__probe', probe);
-
-const server = app.listen(Number(process.env.PORT) || 3000);
-server.on('listening', () => {
-  boot.listeningAt = Date.now();
-  const address = server.address();
-  console.log(`[backend-real] listening on ${typeof address === 'object' && address ? address.port : address}`);
-});
-
 // WebSocket：连接后先发 hello，之后原样回显
 const wss = new WebSocketServer({ server, path: '/__probe/ws' });
 wss.on('connection', (socket) => {
@@ -253,6 +245,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'internal', message: err.message });
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`listening on port ${port}`);
+
+const server = app.listen(Number(process.env.PORT) || 3000);
+server.on('listening', () => {
+  boot.listeningAt = Date.now();
+  const address = server.address();
+  console.log(`[backend-real] listening on ${typeof address === 'object' && address ? address.port : address}`);
+});
