@@ -35,18 +35,11 @@ app.get('/', (req, res) => {
 });
 
 app.use('/__probe', probe);
-
-const server = app.listen(Number(process.env.PORT) || 3000);
-server.on('listening', () => {
-  boot.listeningAt = Date.now();
-  const address = server.address();
-  console.log(`[backend-real] listening on ${typeof address === 'object' && address ? address.port : address}`);
-});
 // ---------------------------------------------------------------------------
 // RDS Supabase 读写路由（supabase-js SDK / Data API 通道）
 // ---------------------------------------------------------------------------
-const supabaseUrl = process.env.TTTW_SUPABASE_URL_INTERNAL;
-const supabaseKey = process.env.TTTW_SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.XKBJ_SUPABASE_URL_INTERNAL;
+const supabaseKey = process.env.XKBJ_SUPABASE_ANON_KEY;
 const supabase = supabaseUrl && supabaseKey
   ? createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } })
   : null;
@@ -242,6 +235,13 @@ app.use((err, req, res, next) => {
   console.error('[error-handler]', err.message);
   res.status(500).json({ error: 'internal', message: err.message });
 });
+const server = app.listen(Number(process.env.PORT) || 3000);
+server.on('listening', () => {
+  boot.listeningAt = Date.now();
+  const address = server.address();
+  console.log(`[backend-real] listening on ${typeof address === 'object' && address ? address.port : address}`);
+});
+
 // WebSocket：连接后先发 hello，之后原样回显
 const wss = new WebSocketServer({ server, path: '/__probe/ws' });
 wss.on('connection', (socket) => {
@@ -250,3 +250,4 @@ wss.on('connection', (socket) => {
     socket.send(data, { binary: isBinary });
   });
 });
+
