@@ -36,9 +36,8 @@ app.get('/', (req, res) => {
 
 app.use('/__probe', probe);
 
-
-const url = process.env.XKBJ_SUPABASE_URL_INTERNAL;
-const apiKey = process.env.XKBJ_SUPABASE_ANON_KEY;
+const url = process.env.WAHZ_SUPABASE_URL_INTERNAL;
+const apiKey = process.env.WAHZ_SUPABASE_ANON_KEY;
 const client = createClient(url, apiKey);
 const { data, error } = await client.from('todos').select('*').limit(1);
 const server = app.listen(Number(process.env.PORT) || 3000);
