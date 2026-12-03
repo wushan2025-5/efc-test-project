@@ -4,13 +4,20 @@ import express from 'express';
 import { WebSocketServer } from 'ws';
 import { INSTANCE_ID, boot } from './lib/state.mjs';
 import probe from './routes/probe.mjs';
-import { createClient } from '@supabase/supabase-js';
+import OSS from 'ali-oss';
 
-const url = process.env.YP2G_SUPABASE_URL_INTERNAL;
-const apiKey = process.env.YP2G_SUPABASE_ANON_KEY;
-const client = createClient(url, apiKey);
-const { data, error } = await client.from('todos').select('*').limit(1);
-const app = express();
+const client = new OSS({
+  bucket: "efc-beijing-test",
+  region: "oss-cn-beijing",
+  endpoint: "https://oss-cn-beijing-internal.aliyuncs.com",
+  authorizationV4: true,
+  accessKeyId: process.env.ALIBABA_CLOUD_ACCESS_KEY_ID,
+  accessKeySecret: process.env.ALIBABA_CLOUD_ACCESS_KEY_SECRET,
+  stsToken: process.env.ALIBABA_CLOUD_SECURITY_TOKEN
+});
+
+const result = await client.listV2({ 'max-keys': 1 });
+console.log(result.objects);
 
 app.use((req, res, next) => {
   if (boot.firstRequestAt === null) {
