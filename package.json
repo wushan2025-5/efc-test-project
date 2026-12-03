@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
+     "ali-oss": "^6.21.0",
+    "@alicloud/credentials": "^2.4.0",
     "@node-rs/xxhash": "^1.7.8",
     "express": "^5.3.0",
     "ws": "^8.23.0"
