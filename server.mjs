@@ -7,9 +7,9 @@ import probe from './routes/probe.mjs';
 import OSS from 'ali-oss';
 
 const client = new OSS({
-  bucket: "efc-beijing-test",
-  region: "oss-cn-beijing",
-  endpoint: "https://oss-cn-beijing-internal.aliyuncs.com",
+  bucket: "efc-hangzhou-test003",
+  region: "oss-cn-hangzhou",
+  endpoint: "https://oss-cn-hangzhou-internal.aliyuncs.com",
   authorizationV4: true,
   accessKeyId: process.env.ALIBABA_CLOUD_ACCESS_KEY_ID,
   accessKeySecret: process.env.ALIBABA_CLOUD_ACCESS_KEY_SECRET,
