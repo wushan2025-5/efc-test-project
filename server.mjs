@@ -6,11 +6,10 @@ import { INSTANCE_ID, boot } from './lib/state.mjs';
 import probe from './routes/probe.mjs';
 import { createClient } from '@supabase/supabase-js';
 
-const url = process.env.TTTW_SUPABASE_URL_INTERNAL;
-const apiKey = process.env.TTTW_SUPABASE_ANON_KEY;
+const url = process.env.YP2G_SUPABASE_URL_INTERNAL;
+const apiKey = process.env.YP2G_SUPABASE_ANON_KEY;
 const client = createClient(url, apiKey);
 const { data, error } = await client.from('todos').select('*').limit(1);
-
 const app = express();
 
 app.use((req, res, next) => {
